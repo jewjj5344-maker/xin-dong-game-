@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#fff5f2">
+<title>心动双人局｜真心话大冒险</title>
+<style>
+:root{--pink:#e98fa5;--deep:#bd637d;--cream:#fff8f3;--paper:#fffdfb;--ink:#604b4b;--muted:#a58c8d;--line:#f3dfe0;--shadow:0 12px 35px #d99aa51c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#ffe5e8 0,transparent 35%),linear-gradient(145deg,#fff8f1,#fff0f2);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit}button{border:0;cursor:pointer;touch-action:manipulation}.app{width:min(100%,560px);margin:auto;padding:22px 17px 42px}.top{text-align:center;padding:10px 0 18px}.brand{font-size:12px;letter-spacing:3px;color:var(--deep);font-weight:700}.top h1{font-size:30px;margin:8px 0 6px;color:#a85f75;letter-spacing:1px}.top p{font-size:13px;color:var(--muted);margin:0}.panel{background:#ffffffd9;border:1px solid #fff;border-radius:24px;padding:19px;box-shadow:var(--shadow);margin:13px 0}.section-title{font-weight:800;font-size:16px;margin:0 0 12px}.row{display:flex;gap:9px}.row>*{min-width:0;flex:1}.field{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#fffaf9;color:var(--ink);outline:none}.field:focus{border-color:#e9a2b3;box-shadow:0 0 0 3px #fce9ed}.btn{padding:13px 15px;border-radius:15px;font-weight:750;transition:.15s}.btn:active{transform:scale(.98)}.primary{background:linear-gradient(135deg,#eaa0b1,#d97994);color:white;box-shadow:0 7px 17px #d9799433}.soft{background:#fff0f2;color:#b96d82;border:1px solid #f8dce3}.plain{background:#fff;color:#9c7780;border:1px solid var(--line)}.small{padding:9px 12px;font-size:13px}.muted{color:var(--muted);font-size:12px;line-height:1.6}.status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;background:#d9b9bf}.dot.on{background:#66b58b;box-shadow:0 0 0 4px #66b58b20}.hidden{display:none!important}.roomcode{font-size:29px;letter-spacing:7px;font-weight:900;color:#b9657e;text-align:center;padding:10px 0}.players{display:grid;grid-template-columns:1fr 1fr;gap:10px}.player{border:1px solid var(--line);border-radius:17px;padding:12px;background:#fffaf9;text-align:center}.player .emoji{font-size:22px}.player strong{display:block;font-size:14px;margin:4px 0}.score{font-size:24px;font-weight:900;color:#c16f86}.turn{font-size:12px;color:#b36c80;background:#fff0f2;border-radius:999px;padding:5px 10px;display:inline-block;margin-top:5px}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.mode{padding:13px 5px;border-radius:16px;background:#fff6f5;border:1px solid var(--line);color:#a96b7b;font-weight:750;font-size:13px}.mode .ico{font-size:22px;display:block;margin-bottom:5px}.mode.active{background:#f9dfe5;border:1px solid #e8a5b5;color:#a94f6b;box-shadow:inset 0 0 0 1px #e8a5b5}.card{min-height:210px;background:linear-gradient(145deg,#fff9f6,#ffeef1);border:1px solid #f7dce2;border-radius:23px;padding:22px 18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden}.card:before,.card:after{content:"♡";position:absolute;color:#f2cbd4;font-size:58px;opacity:.5}.card:before{top:-9px;left:10px}.card:after{bottom:-22px;right:12px}.card-label{font-size:12px;letter-spacing:2px;color:#c17b8d;margin-bottom:15px}.question{font-size:21px;line-height:1.55;font-weight:800;max-width:390px;position:relative;z-index:1}.card-hint{font-size:12px;color:#b89b9d;margin-top:14px;position:relative;z-index:1}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.actions .btn:last-child{grid-column:1/-1}.footer{text-align:center;color:#b69a9e;font-size:11px;line-height:1.7;margin-top:18px}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#694e57;color:white;padding:11px 16px;border-radius:99px;font-size:13px;transition:.25s;z-index:10;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}.divider{height:1px;background:#f5e7e6;margin:14px 0}.tag{font-size:11px;color:#bc7a8d;background:#fff0f2;border-radius:99px;padding:5px 9px}.connection-note{background:#fff7f4;border-radius:13px;padding:11px;font-size:12px;line-height:1.6;color:#a48789}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">♡ TWO OF US · TWO PHONES ♡</div>
+    <h1>心动双人局</h1>
+    <p>隔着屏幕，也能一起玩的小小冒险</p>
+  </header>
+  <section class="panel" id="connectPanel">
+    <h2 class="section-title">先连接彼此 <span class="tag">异地联机</span></h2>
+    <label class="muted">你的昵称</label>
+    <input class="field" id="myName" maxlength="10" placeholder="给自己起个名字" value="玩家1">
+    <div class="divider"></div>
+    <div class="row">
+      <button class="btn primary" id="createBtn">创建房间</button>
+      <button class="btn soft" id="showJoinBtn">加入房间</button>
+    </div>
+    <div id="joinBox" class="hidden" style="margin-top:14px">
+      <label class="muted">输入对方给你的 6 位房间号</label>
+      <input class="field" id="joinCode" inputmode="numeric" maxlength="6" placeholder="例如：482615" style="margin:6px 0 9px">
+      <button class="btn primary" id="joinBtn" style="width:100%">连接房间</button>
+    </div>
+    <div id="hostBox" class="hidden" style="margin-top:14px;text-align:center">
+      <div class="muted">房间已创建，把下面的号码发给另一位玩家</div>
+      <div class="roomcode" id="roomCode">------</div>
+      <button class="btn soft small" id="copyCodeBtn">复制房间号</button>
+    </div>
+    <div class="divider"></div>
+    <div class="status"><span class="dot" id="statusDot"></span><span id="statusText">尚未连接</span></div>
+    <p class="muted" style="margin:10px 0 0">联机使用 PeerJS 公共信令服务与点对点连接。双方都需要联网；创建者保持页面打开，断开或刷新后需重新建房。</p>
+  </section>
+  <main id="gamePanel" class="hidden">
+    <section class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h2 class="section-title" style="margin:0">今天的搭档</h2><span class="tag" id="roomTag">房间 ------</span>
+      </div>
+      <div class="players">
+        <div class="player"><div class="emoji">🌷</div><strong id="nameA">玩家1</strong><div class="score" id="scoreA">0</div><span class="turn" id="turnA">等待中</span></div>
+        <div class="player"><div class="emoji">🧸</div><strong id="nameB">等待加入</strong><div class="score" id="scoreB">0</div><span class="turn" id="turnB">等待中</span></div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2 class="section-title">选择挑战类型</h2>
+      <div class="modes">
+        <button class="mode active" data-mode="truth"><span class="ico">💌</span>真心话</button>
+        <button class="mode" data-mode="dare"><span class="ico">🎀</span>大冒险</button>
+        <button class="mode" data-mode="mix"><span class="ico">🎲</span>随机抽取</button>
+      </div>
+    </section>
+    <section class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h2 class="section-title" style="margin:0">抽一张心动卡</h2><span class="tag">轻松无压力</span>
+      </div>
+      <div class="card" id="challengeCard">
+        <div class="card-label" id="cardLabel">READY WHEN YOU ARE</div>
+        <div class="question" id="question">准备好了吗？点击下面的按钮，抽取你们的第一张卡片。</div>
+        <div class="card-hint" id="cardHint">不想回答可以跳过，尊重彼此的边界 ♡</div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="drawBtn">✨ 抽取挑战</button>
+        <button class="btn soft" id="doneBtn" disabled>完成 +1 分</button>
+        <button class="btn plain" id="skipBtn" disabled>跳过这张</button>
+      </div>
+      <p class="muted" style="margin:11px 2px 0">每次抽卡会同步给两台手机。完成挑战后，由当前答题者点击「完成 +1 分」。</p>
+    </section>
+    <section class="panel"><div class="row"><button class="btn soft" id="switchBtn">交换答题顺序</button><button class="btn plain" id="leaveBtn">退出房间</button></div></section>
+  </main>
+  <footer class="footer">小提示：只做双方都愿意做的挑战；可以随时跳过。<br>本页面不收集账号或个人资料，房间号仅用于本次联机。</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const truth=[
+"最近一次因为对方而开心，是什么时候？","你觉得我们第一次聊天时，对方给你的印象是什么？","对方做过哪件小事，让你记到现在？","如果一起出去玩一天，你最想安排什么？","你觉得自己身上最可爱的一个小习惯是什么？","最近有什么话想说，却一直没找到机会？","你最欣赏对方的哪一个性格特点？","如果给我们现在的默契打分，你会打几分？为什么？","你理想中的一次约会或朋友出游是什么样的？","你觉得两个人相处时，最重要的是什么？","分享一件最近让你感到幸福的小事。","你希望对方以后多和你做什么？","你最喜欢别人怎样表达关心？","如果给今天起一个标题，你会起什么？","你觉得我们之间最有趣的一次经历是什么？","说出一个你想和对方一起完成的小愿望。"
+];
+const dare=[
+"用三个表情描述此刻的心情，让对方猜。","给对方发一段 5 秒语音，唱一句你熟悉的歌（不要发歌词文本）。","用可爱的语气说一句：今天也要开心呀！","给对方取一个友好又有趣的新昵称，保持一回合。","用三个词夸夸对方，不能重复以前说过的。","做一个夸张的表情并拍一张照片；不想露脸可以只发手势。","模仿一种动物的叫声，让对方猜是什么。","用一句话描述你们如果组队会是什么组合。","给对方发一个你最常用、最能代表你的表情包。","对着镜头比一个爱心手势（也可以用文字描述）。","用 10 秒介绍一个你最近喜欢的小东西。","把对方的名字用三个可爱的 emoji 表示。","说一句你觉得很有电影感的台词（自己编也可以）。","邀请对方一起定一个下次聊天的话题。","用一句话给对方今天的表现颁个奖。","给对方发送一张窗外、天空或桌面的小风景。"
+];
+const mixQuestions=["默契挑战：同时在聊天框输入你们最想一起去的地方，再一起发送。","默契挑战：各自说出对方最常用的一个口头禅。","默契挑战：同时选一个代表今天心情的颜色，看看是否一样。","默契挑战：各自说出对方最喜欢的一种饮料，看看能否猜中。","默契挑战：从 1 到 5，同时给今天的聊天氛围打分。","默契挑战：一起给你们的双人组合起一个名字。"];
+let peer=null,conn=null,isHost=false,room='',myId='',myName='',mode='truth';
+let state={names:['玩家1','等待加入'],scores:[0,0],turn:0,card:null,cardOwner:0,connected:false};
+let mySlot=0,pending=false,selectedMode='truth';
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}
+function status(s,on=false){$('statusText').textContent=s;$('statusDot').classList.toggle('on',on)}
+function safeName(s){return(s||'玩家').trim().slice(0,10)||'玩家'}
+function render(){
+ $('nameA').textContent=state.names[0];$('nameB').textContent=state.names[1];$('scoreA').textContent=state.scores[0];$('scoreB').textContent=state.scores[1];
+ $('turnA').textContent=state.turn===0?'当前答题者':'等待中';$('turnB').textContent=state.turn===1?'当前答题者':'等待中';
+ $('turnA').style.opacity=state.turn===0?'1':'.55';$('turnB').style.opacity=state.turn===1?'1':'.55';$('roomTag').textContent='房间 '+room;
+ if(state.card){$('cardLabel').textContent=state.card.type==='truth'?'♡ TRUTH · 真心话':state.card.type==='dare'?'♡ DARE · 大冒险':'♡ TOGETHER · 默契挑战';$('question').textContent=state.card.text;$('cardHint').textContent='本题由 '+state.names[state.cardOwner]+' 挑战 · 可以跳过';}
+ else{$('cardLabel').textContent='READY WHEN YOU ARE';$('question').textContent='准备好了吗？点击下面的按钮，抽取你们的第一张卡片。';$('cardHint').textContent='不想回答可以跳过，尊重彼此的边界 ♡'}
+ const has=!!state.card;$('doneBtn').disabled=!has||!state.connected;$('skipBtn').disabled=!has||!state.connected;$('drawBtn').disabled=!state.connected;
+}
+function send(msg){if(isHost){handle(msg,0)}else if(conn&&conn.open){conn.send(msg)}else toast('连接尚未建立')}
+function broadcast(){if(conn&&conn.open)conn.send({kind:'state',state})}
+function updateState(){render();if(isHost)broadcast()}
+function handle(msg,from){
+ if(!msg||typeof msg!=='object')return;
+ if(msg.kind==='hello'&&isHost){if(state.connected){conn&&conn.send({kind:'error',message:'这个房间已经有两位玩家了'});return}
+ state.names[1]=safeName(msg.name);state.connected=true;conn&&conn.send({kind:'welcome',room,state});updateState();status('两位玩家已连接',true);$('gamePanel').classList.remove('hidden');toast('连接成功，开始玩吧！');return}
+ if(msg.kind==='state'&&!isHost){state=msg.state;state.connected=true;render();return}
+ if(msg.kind==='welcome'&&!isHost){state=msg.state;state.connected=true;room=msg.room;render();$('gamePanel').classList.remove('hidden');status('已加入房间',true);return}
+ if(msg.kind==='error'){toast(msg.message||'连接出现问题');return}if(!isHost)return;
+ if(msg.kind==='draw'){const type=msg.mode==='mix'?'mix':msg.mode;const pool=type==='truth'?truth:type==='dare'?dare:mixQuestions;const text=pool[Math.floor(Math.random()*pool.length)];state.card={type,text};state.cardOwner=state.turn;updateState();}
+ else if(msg.kind==='done'){state.scores[state.cardOwner]=(state.scores[state.cardOwner]||0)+1;state.card=null;state.turn=1-state.turn;updateState();}
+ else if(msg.kind==='skip'){state.card=null;state.turn=1-state.turn;updateState();}
+ else if(msg.kind==='switch'){state.turn=1-state.turn;state.card=null;updateState();}
+ else if(msg.kind==='leave'){state.connected=false;state.names[1]='等待加入';state.card=null;updateState();status('对方已离开，等待重新连接',false);}
+}
+function initPeer(id){return new Promise((resolve,reject)=>{if(!window.Peer){reject(new Error('联机组件加载失败，请检查网络后刷新页面'));return}
+ peer=new Peer(id,{debug:0});peer.on('open',resolve);peer.on('error',e=>{status('连接错误：'+(e.type||'请重试'),false);reject(e)});peer.on('disconnected',()=>status('信令服务断开，请刷新页面重试',false));
+ peer.on('connection',c=>{if(!isHost)return;if(conn&&conn.open){c.close();return}conn=c;wireConnection(c);});});}
+function wireConnection(c){c.on('open',()=>{if(!isHost)c.send({kind:'hello',name:myName});});c.on('data',d=>handle(d,isHost?1:0));
+ c.on('close',()=>{if(isHost){state.connected=false;state.names[1]='等待加入';state.card=null;updateState();status('对方断开连接',false)}else status('连接已断开',false);});c.on('error',()=>status('连接发生错误',false));}
+$('createBtn').onclick=async()=>{if(pending)return;pending=true;myName=safeName($('myName').value);$('createBtn').disabled=true;status('正在创建房间…');room=String(Math.floor(100000+Math.random()*900000));isHost=true;mySlot=0;
+ try{await initPeer('xin-dong-'+room);state={names:[myName,'等待加入'],scores:[0,0],turn:0,card:null,cardOwner:0,connected:false};$('hostBox').classList.remove('hidden');$('roomCode').textContent=room;$('gamePanel').classList.remove('hidden');render();status('房间已创建，等待对方加入',false);toast('房间创建成功');}
+ catch(e){toast('创建失败：'+(e.message||'请稍后重试'));isHost=false;room='';}finally{pending=false;$('createBtn').disabled=false}};
+$('showJoinBtn').onclick=()=>$('joinBox').classList.toggle('hidden');
+$('joinBtn').onclick=async()=>{if(pending)return;const code=$('joinCode').value.trim();if(!/^\d{6}$/.test(code)){toast('请输入 6 位房间号');return}
+ pending=true;myName=safeName($('myName').value);isHost=false;mySlot=1;room=code;$('joinBtn').disabled=true;status('正在连接房间…');
+ try{await initPeer();conn=peer.connect('xin-dong-'+room,{reliable:true});wireConnection(conn);const timeout=setTimeout(()=>{if(!conn.open){status('连接超时，请检查房间号或重试',false);toast('连接超时')}},18000);conn.on('open',()=>clearTimeout(timeout));}
+ catch(e){toast('加入失败：请检查房间号和网络');}finally{pending=false;$('joinBtn').disabled=false}};
+$('copyCodeBtn').onclick=async()=>{try{await navigator.clipboard.writeText(room);toast('房间号已复制')}catch(e){toast('请手动记下房间号')}};
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectedMode=b.dataset.mode});
+$('drawBtn').onclick=()=>send({kind:'draw',mode:selectedMode});$('doneBtn').onclick=()=>send({kind:'done'});$('skipBtn').onclick=()=>send({kind:'skip'});$('switchBtn').onclick=()=>send({kind:'switch'});
+$('leaveBtn').onclick=()=>{if(conn&&conn.open)send({kind:'leave'});try{conn&&conn.close();peer&&peer.destroy()}catch(e){}peer=null;conn=null;isHost=false;room='';state={names:[myName,'等待加入'],scores:[0,0],turn:0,card:null,cardOwner:0,connected:false};$('gamePanel').classList.add('hidden');$('hostBox').classList.add('hidden');status('已退出房间',false);toast('已退出房间')};
+render();
+})();
+</script>
+</body>
+</html>
